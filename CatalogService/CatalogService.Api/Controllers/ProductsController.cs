@@ -1,6 +1,7 @@
 ﻿using CatalogService.Application.Dto;
 using CatalogService.Application.Interfaces;
 using CatalogService.Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CatalogService.Api.Controllers
@@ -17,12 +18,14 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> Get()
         {
             return Ok(await _productService.GetAllAsync());
         }
 
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<IActionResult> Get(int id)
         {
             var result =await _productService.GetByIdAsync(id);
@@ -34,6 +37,7 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> Post(
             Product dto)
         {
@@ -41,6 +45,7 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpPut]
+        [Authorize]
         public async Task<IActionResult> Put(
             Product dto)
         {
@@ -50,6 +55,7 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize]
         public async Task<IActionResult> Delete(int id)
         {
             await _productService.DeleteAsync(id);

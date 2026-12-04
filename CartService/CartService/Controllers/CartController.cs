@@ -1,5 +1,6 @@
 ﻿using CartService.BLL.DTOs;
 using CartService.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CartService.Controllers
@@ -15,6 +16,7 @@ namespace CartService.Controllers
             _service = service;
         }
         [HttpGet("{cartId}")]
+        [Authorize]
         public async Task<IActionResult> GetCart(string cartId)
         {
             var cart = await _service.GetCartAsync(cartId);
@@ -26,6 +28,7 @@ namespace CartService.Controllers
         }
 
         [HttpPost("{cartId}/items")]
+        [Authorize]
         public async Task<IActionResult> AddCartItem(string cartId, AddCartItemRequest request)
         {
             await _service.AddItemAsync(cartId, request);
@@ -33,6 +36,7 @@ namespace CartService.Controllers
         }
 
         [HttpDelete("{cartId}/items/{itemId}")]
+        [Authorize]
         public async Task<IActionResult> RemoveCartItem(string cartId, int itemId)
         {
             await _service.RemoveItemAsync(cartId, itemId);

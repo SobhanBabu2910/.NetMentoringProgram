@@ -1,5 +1,6 @@
 ﻿using CatalogService.Application.Interfaces;
 using CatalogService.Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CatalogService.Api.Controllers
@@ -17,12 +18,14 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> GetAll()
         {
             return Ok(await _categoryService.GetAllAsync());
         }
 
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<IActionResult> GetById(int id)
         {
             var category =
@@ -35,6 +38,7 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> Create(
             Category category)
         {
@@ -47,6 +51,7 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<IActionResult> Update(
             int id,
             Category category)
@@ -60,6 +65,7 @@ namespace CatalogService.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize]
         public async Task<IActionResult> Delete(int id)
         {
             await _categoryService.DeleteAsync(id);
