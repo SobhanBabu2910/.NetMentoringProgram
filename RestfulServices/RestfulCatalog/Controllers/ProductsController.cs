@@ -1,4 +1,5 @@
 ﻿using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestfulCatalog.Application.DTOs.Product;
 using RestfulCatalog.Application.Interfaces.Services;
@@ -49,6 +50,7 @@ namespace RestfulCatalog.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Manager")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<IActionResult> Create(
             [FromBody] ProductDto dto)
@@ -63,6 +65,7 @@ namespace RestfulCatalog.API.Controllers
         }
 
         [HttpPut("{id:int}")]
+        [Authorize(Roles = "Manager")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<IActionResult> Update(
             int id,
@@ -76,6 +79,7 @@ namespace RestfulCatalog.API.Controllers
         }
 
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = "Manager")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<IActionResult> Delete(int id)
         {
