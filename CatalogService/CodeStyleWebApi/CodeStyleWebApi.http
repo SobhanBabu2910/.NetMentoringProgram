@@ -1,0 +1,6 @@
+@CodeStyleWebApi_HostAddress = http://localhost:5177
+
+GET {{CodeStyleWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
